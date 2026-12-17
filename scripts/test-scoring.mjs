@@ -25,10 +25,12 @@ function drive(opts = {}) {
     oncoming: [],
     horn: false,
     keyboardYank: false,
+    cruiseD: -1.65,
     ...opts,
   };
   const bike = new Cyclist(100, calmWind);
   const car = new PlayerCar(100 - 25, 7.6 + 0.6);
+  car.d = o.cruiseD;
   const tracker = createOvertakeTracker(0);
   let t = 0;
   let indicator = null;
@@ -106,6 +108,13 @@ const noInd = drive({ indicateOut: null });
 show('no indicator out', noInd);
 assert.ok(noInd.flags.includes('noIndicateOut'));
 assert.ok(noInd.display <= 7);
+
+// Sitting a bit right but still inside your own lane isn't moving out: the
+// signal given before actually pulling out still counts.
+const drift = drive({ cruiseD: -1.05 });
+show('sitting right in own lane', drift);
+assert.ok(!drift.flags.includes('noIndicateOut'), 'lane position far back must not count as moving out');
+assert.equal(drift.display, 10);
 
 const wrong = drive({ indicateOut: 'left' });
 show('wrong indicator', wrong);

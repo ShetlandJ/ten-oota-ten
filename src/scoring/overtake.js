@@ -156,7 +156,7 @@ export function createOvertakeTracker(index = 0) {
         // Patience: hanging back while it genuinely isn't safe to go.
         if (headway >= C.safeHeadway * 0.95 && !overtakeWindowOpen(f)) st.waitTime += f.dt;
       }
-      if (!inLane && !passed) {
+      if (!inLane && !passed && gap < C.moveOutRange) {
         st.state = 'out';
         st.moveOutT = f.t;
         st.outRightFor = indicatorFor('right');

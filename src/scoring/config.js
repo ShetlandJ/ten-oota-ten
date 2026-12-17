@@ -1,11 +1,15 @@
 // Every scoring threshold in one place. Changing anything here changes what a
 // "10" means, so bump SCORING_VERSION when you do (leaderboards will key on it).
 
-export const SCORING_VERSION = 1;
+export const SCORING_VERSION = 2;
 
 export const SCORING = {
   // Geometry thresholds (metres, from road centreline, positive = right)
-  moveOutOffset: 0.5, // car centre this far right of its lane centre = "moved out"
+  // "Moved out" = the car's right edge reaches the centre line while Daniel is
+  // close ahead. Drifting about in your own lane far back doesn't count, or a
+  // signal given later on looks like no signal at all.
+  moveOutOffset: 0.75, // car centre this far right of its lane centre = "moved out"
+  moveOutRange: 100, // metres from the car's nose back to Daniel's wheel
   reenterD: -0.6, // car centre back below this = "moved back in"
   overLineD: 0.0, // car's right edge past the centre line
 
